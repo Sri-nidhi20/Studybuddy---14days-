@@ -1,0 +1,43 @@
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnableLambda
+
+from studybuddy.llm import get_llm
+
+llm = get_llm()
+parser = StrOutputParser()
+
+# explaining a topiic at the learner's level
+explain_prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        "You are an expert AI and technology tutor. "
+        "Explain the given topic specifically in the context of "
+        "Artificial Intelligence, Large Language Models and AI agents. "
+        "Do not explain unrelated meanings of the topic. "
+        "Use simple language, one practical example, and keep the answer "
+        "under 120 words. If a topic has multiple meanings, use its AI/LLM meaning."
+    ),
+    ("human", "Explain {topic}.")
+])
+
+explain_chain = explain_prompt | llm | parser
+
+# coverting the explanation into revision points
+revision_prompt = ChatPromptTemplate.from_messages([
+    (
+        "system",
+        "You are a study assistant. Create exactly three short, "
+        "clear and useful revision bullet points."
+    ),
+    ("human", "Create revision points from this explanation. \n \n {text}")
+])
+
+study_chain = (
+    explain_chain
+    | RunnableLambda(lambda text: {"text": text})
+    | revision_prompt
+    | llm 
+    | parser
+)
+
