@@ -1,20 +1,40 @@
-import os 
+import os
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
+from langchain_ollama import ChatOllama
 
 def get_llm():
     load_dotenv()
 
-    api_key = os.getenv("GROQ_API_KEY")
+    provider = os.getenv("LLM_PROVIDER", "groq").lower()
 
-    if not api_key:
-        raise ValueError("GROQ_API_KEY not found. Check your .env file.")
-    
-    
-    llm = ChatGroq(
-        model = "openai/gpt-oss-120b",
-        temperature = 0.3,
-        api_key = api_key
-    )
+    if provider == "groq":
+        api_key = os.getenv("GROQ_API_KEY")
 
-    return llm
+        if not api_key:
+            raise ValueError("GROQ_API_KEY not found in .env")
+
+        model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+
+        return ChatGroq(
+            model = model,
+            temperature = 0.3,
+            api_key = api_key
+        )
+
+    elif provider == "ollama":
+        model = os.getenv("OLLAMA_MODEL", "llama3.2")
+
+        return ChatOllama(
+            model = model,
+            temerature = 0.3
+
+        )
+
+    else:
+        raise ValueError(
+            f"unsupported LLM_PROVIDER: {provider}. "
+            "Choose 'groq' or 'ollama'."
+        )
+
+    
