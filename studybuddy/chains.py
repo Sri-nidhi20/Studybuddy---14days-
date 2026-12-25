@@ -2,6 +2,8 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda
 
+from studybuddy.schemas import FlashcardSet, QuizSet 
+
 from studybuddy.llm import get_llm
 
 llm = get_llm()
@@ -40,4 +42,33 @@ study_chain = (
     | llm 
     | parser
 )
+
+
+def make_flashcards(topic):
+    card_maker = llm.with_structured_output(FlashcardSet)
+
+    result = card_maker.invoke(
+        f"Create exactly 5 beginner-friendly flashcards about {topic}."
+        "Keep each answer short and accurate."
+    )
+
+    return result
+
+def make_quiz(topic):
+    quiz_maker = llm.with_structured_output(
+        QuizSet,
+        method = "json_mode"
+    )
+
+    result = quiz_maker.invoke(
+        f"Create exactly 3 beginner-friendly multiple-choice question "
+        f"about {topic}. Each question must have exactly four options "
+        "There must be exactly one correct answer. "
+        "correct_index must be an integer from 0 to 3. "
+        "return a JSON object with this structure: "
+        '{"questions": [{question}: "Question text", '
+        'options": ["A", "B", "C", "D" ], "correct_index": 0}]}'
+    )
+
+    return result.questions
 
