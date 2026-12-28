@@ -1,0 +1,22 @@
+AI AGENTS - MY LEARNING NOTES
+
+An AI agent is a system that can understand a goal,
+make decisions, and take actions to complete tasks.
+
+LLM stands for Large Language Model. It processes
+and generates human-like text based on learned patterns.
+
+An AI agent can use an LLM as its reasoning engine.
+
+Important components of an AI agent:
+1. Model - processes information and makes decisions.
+2. Tools - help the agent interact with external systems.
+3. Memory - stores useful information.
+4. Planning - breaks goals into smaller steps.
+
+A chatbot mainly responds to user messages.
+An AI agent can go further by using tools and
+performing multiple steps to achieve a goal.
+
+StudyBuddy is my learning project for exploring
+LLMs, memory, tools, and AI agent workflows.
