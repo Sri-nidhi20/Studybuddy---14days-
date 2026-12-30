@@ -28,7 +28,7 @@ for question in questions:
         print("SOURCE:", result["metadata"].get("source"))
         print("PAGE:", result["metadata"].get("page"))
         print("SCORE:", round(result["score"], 4))
-        print("CONTENT:", result["content"][:150])
+        print("CONTENT:", result["content"])
 
 question = "What is an AI agent?"
 
@@ -46,5 +46,5 @@ for k in [2, 6]:
         print(
             "PAGE:", result["metadata"].get("page"),
             "SCORE:", round(result["score"], 4),
-            "CONTENT:", result["content"][:120]
+            "CONTENT:", result["content"]
         )

@@ -1,0 +1,22 @@
+
+LLM TRAINING - STUDY NOTES
+
+1. Training Data
+Large Language Models are trained using large collections of text data, such as books, articles, websites and other text sources.
+
+2. Tokenisation
+Text is divided into smaller units called tokens. These tokens are converted into numerical representations that the model can process.
+
+3. Pre-training
+During pre-training, the model learns patterns, relationships and language structure from large amounts of text.
+
+A common objective is next-token prediction, where the model learns to predict the next token based on the previous tokens.
+
+4. Fine-tuning
+After pre-training, a model can be fine-tuned using more specific datasets to improve its performance for particular tasks or instructions.
+
+5. Evaluation
+The model is tested using evaluation datasets and different measures to check its performance, accuracy and reliability.
+
+6. Summary
+LLM training generally involves collecting and preparing data, tokenisation, pre-training, optional fine-tuning and evaluation.

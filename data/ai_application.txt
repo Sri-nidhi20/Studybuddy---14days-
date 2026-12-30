@@ -1,0 +1,23 @@
+
+APPLICATIONS OF ARTIFICIAL INTELLIGENCE
+
+1. Healthcare
+AI can support medical image analysis, patient monitoring and clinical decision support.
+
+2. Education
+AI can provide personalised learning, tutoring systems and automated feedback.
+
+3. Transportation
+AI is used in autonomous vehicles, traffic prediction and route optimisation.
+
+4. Finance
+AI supports fraud detection, risk analysis and customer service.
+
+5. Recommendation Systems
+AI recommends products, movies and music based on user preferences and behaviour.
+
+6. Virtual Assistants
+AI powers voice assistants and conversational systems that respond to user requests.
+
+7. Manufacturing
+AI supports quality inspection, predictive maintenance and process automation.
